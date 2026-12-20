@@ -352,7 +352,7 @@ class LiftSite extends HTMLElement{
   const f=document.createElement('style');f.textContent=FONTS.replace(/url\(/g,'url('+base);document.head.append(f);
   /* Wix의 모바일 보기가 꺼져 있어도 휴대폰 폭에 맞춤 */
   let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.append(m)}m.content='width=device-width, initial-scale=1';
-  const w=document.createElement('style');w.textContent='[id^=pageBackground_]{min-width:0!important;width:100%!important}html{overflow-x:clip}';document.head.append(w);
+  const w=document.createElement('style');w.textContent='[id^=pageBackground_]{min-width:0!important;width:100%!important}';document.head.append(w);
   /* Wix의 바깥 상자가 스크롤 고정 효과를 막지 않도록 풀어 줌 */
   for(let e=this.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);
    if(/hidden|auto|scroll/.test(c.overflowX+c.overflowY))e.style.setProperty('overflow','visible','important');

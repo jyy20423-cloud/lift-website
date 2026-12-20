@@ -100,7 +100,21 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
  <div class="t" id="h2t"><h2 data-en="With one voice">한목소리로</h2><p data-en="Come sing with us at LIFT worship.&lt;br&gt;On prayer retreat Sundays, we gather at the prayer center.">LIFT 예배에서 함께 찬양해요.<br>기도원성령대망회 주간에는 기도원에서 모입니다.</p></div>
 </div></section>
 
-<!-- 5. 함께한 순간 -->
+<!-- 5. 말씀 -->
+<style>
+#word{height:360vh;background:#0d0b0c;color:#fff}
+#word .shade{position:absolute;inset:0;background:linear-gradient(to top,rgb(10 8 9/.94),rgb(10 8 9/.6) 26%,transparent 56%);pointer-events:none}
+#word .t{position:absolute;left:clamp(20px,4.4vw,72px);right:20px;bottom:calc(5vh + 34px)}
+#word h2{font-weight:750;font-size:clamp(48px,8.6vw,146px);line-height:1.12;letter-spacing:-.04em}
+#word p{display:flex;flex-wrap:wrap;gap:.5em 1.6em;font-weight:600;font-size:clamp(18px,1.8vw,29px);line-height:1.55;margin-top:.8em;letter-spacing:-.015em}
+#word p a{text-underline-offset:.28em;text-decoration-thickness:2px}
+</style>
+<section class="scene" id="word" aria-label="말씀"><div class="stage">
+ <canvas id="c4" role="img" aria-label="LIFT 티셔츠를 입은 양주열 목사가 강단에서 두 팔을 넓게 펴며 설교합니다"></canvas><div class="shade"></div>
+ <div class="t" id="w1t"><h2 data-en="In the Word">말씀 앞에서</h2><p><span data-en="Pastor Joseph Yang">LIFT 담당 양주열 목사</span><a href="https://www.youtube.com/playlist?list=PLaO-mL_6DD3XCX48fla8Tpcfvb4eziPs0" target="_blank" rel="noopener" data-en="Watch sermons">설교 영상 보기</a></p></div>
+</div></section>
+
+<!-- 6. 함께한 순간 -->
 <style>
 #walk{height:800vh;background:var(--shirt)}
 #walk h2{position:absolute;left:50%;top:50%;font-weight:750;font-size:clamp(50px,9vw,150px);line-height:1.12;letter-spacing:-.04em;text-align:center;white-space:nowrap;will-change:transform}
@@ -262,6 +276,7 @@ const hall=p=>{
  const a=K[i],b=K[i+1],t=ease(seg(p,a[0],b[0])),wa=Math.min(a[3]*m,lim),wb=Math.min(b[3]*m,lim);
  const w=wa*(wb/wa)**t,h=w/as;
  const v={w,cx:clamp(mix(a[1],b[1],t),w/2,1-w/2),cy:clamp(mix(a[2],b[2],t)+(i<1?h*.06:0)*(1),h/2,R-h/2)};
+ if(p>.2)wload();
  const k=cam(g,W,H,v);
  g.fillStyle='#0d0906';g.fillRect(0,0,W,H);
  put(g,W,H,k,hallI,0,0,1,R);
@@ -273,7 +288,27 @@ const hall=p=>{
  return 2;
 };
 
-/* 5. 사진 사이를 걸어 들어감 */
+/* 5. 말씀: 스크롤에 따라 두 팔을 펴는 설교 장면 (word.webp 바탕 위에 움직이는 조각 33장) */
+const WN=33,WR=9/16,plate=img('word.webp');let wf=null;
+const wload=()=>{if(wf)return;wf=Array.from({length:WN},(_,i)=>img('word/'+String(i).padStart(2,'0')+'.webp'));wf.forEach(i=>i.decode&&i.decode().catch(()=>{}))};
+const word=p=>{
+ wload();
+ const [g,W,H]=fit($('c4')),as=W/H,land=as>1,lim=Math.min(1,as*WR)*.995;
+ const w0=land?Math.min(.295*as,lim*.8):Math.min(.25,lim),w1=land?lim:Math.max(.49,lim),u=ease(seg(p,.04,.66)),w=w0*(w1/w0)**u,h=w/as;
+ const cx=clamp(mix(.517,land?.5:.513,u),w/2,1-w/2),top=land?.243:.27,end=land?.27:.27+(.5-.4)*h;
+ let cy=mix(top,end,u);if(h<=WR)cy=clamp(cy,h/2,WR-h/2);else cy=mix(WR/2,WR/2+h*.055,seg(h,WR,WR*1.5));
+ const k=cam(g,W,H,{w,cx,cy});
+ g.fillStyle='#0d0b0c';g.fillRect(0,0,W,H);
+ put(g,W,H,k,plate,0,0,1,WR);
+ let i=Math.round(seg(p,.1,.62)*(WN-1));
+ if(i<WN-1||ready(wf[i])){while(i<WN-1&&!ready(wf[i]))i++;put(g,W,H,k,wf[i],520/1920,180/1920,1470/1920,720/1920)}
+ const edge=(y,d)=>{const e=k.y(y);if(d>0?e<=0:e>=H)return;const L=H*.16,q=g.createLinearGradient(0,e,0,e+d*L);q.addColorStop(0,'rgb(13 11 12/1)');q.addColorStop(1,'rgb(13 11 12/0)');g.fillStyle=q;g.fillRect(0,d>0?e-1:e-L,W,L+1)};
+ edge(0,1);edge(WR,-1);
+ const o=seg(p,.56,.7);$('w1t').style.opacity=o;$('w1t').style.visibility=o?'visible':'hidden';$('w1t').style.transform=`translateY(${(1-seg(p,.56,.72))*50}px)`;
+ return 2;
+};
+
+/* 6. 사진 사이를 걸어 들어감 */
 $('walkstage').insertAdjacentHTML('beforeend',MOMENTS.map(m=>`<figure><img src="${base}img/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption><span data-en="${ALBUM_EN[m[2]]||m[2]}">${m[2]}</span><small data-en="${new Date(m[3].replace(/\./g,'/')).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}">${m[3]}</small></figcaption></figure>`).join(''));
 const mf=[...root.querySelectorAll('#walk figure')];
 mf.forEach((f,i)=>f.style.zIndex=50-i);$('walkh').style.zIndex=60;
@@ -309,7 +344,7 @@ const year=p=>{
 };
 
 /* 스크롤 엔진 */
-const S=[['hero',hero,1],['say',say,1],['words',words,0],['hall',hall,1],['walk',walk,0],['year',year,1]].map(([i,f,e])=>({e:$(i),f,end:e,last:-1}));
+const S=[['hero',hero,1],['say',say,1],['words',words,0],['hall',hall,1],['word',word,1],['walk',walk,0],['year',year,1]].map(([i,f,e])=>({e:$(i),f,end:e,last:-1}));
 let tone=null,run=false,force=true;
 const layout=()=>{S.forEach(s=>{if(still&&s.e.id!=='walk')s.e.style.height='var(--lvh)';else if(still)s.e.style.height='auto';s.t=s.e.getBoundingClientRect().top+scrollY;s.h=s.e.offsetHeight})};
 const frame=()=>{

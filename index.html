@@ -321,6 +321,7 @@ const frame=()=>{
   if(p!==s.last||force){s.last=p;s.dark=s.f(p)}
   if(y+30>=s.t&&y+30<s.t+s.h)dark=s.dark;
  }
+ const last=S[S.length-1];if(y>last.t+last.h+30)dark=-1;
  force=false;
  if(dark!==tone){tone=dark;$('top').classList.toggle('away',dark===-1);$('top').classList.toggle('on-dark',dark>0||dark===true);$('top').classList.toggle('on-photo',dark===2)}
  if(y!==scrollY)requestAnimationFrame(frame);else run=false;

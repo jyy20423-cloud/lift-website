@@ -350,9 +350,12 @@ class LiftSite extends HTMLElement{
  connectedCallback(){
   if(this._on)return;this._on=true;
   const f=document.createElement('style');f.textContent=FONTS.replace(/url\(/g,'url('+base);document.head.append(f);
+  /* Wix의 모바일 보기가 꺼져 있어도 휴대폰 폭에 맞춤 */
+  let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.append(m)}m.content='width=device-width, initial-scale=1';
   /* Wix의 바깥 상자가 스크롤 고정 효과를 막지 않도록 풀어 줌 */
   for(let e=this.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);
    if(/hidden|auto|scroll/.test(c.overflowX+c.overflowY))e.style.setProperty('overflow','visible','important');
+   e.style.setProperty('min-width','0','important');
    if(c.transform!=='none')e.style.setProperty('transform','none','important')}
   const box=this.parentElement;if(box&&box!==document.body){box.style.setProperty('height','auto','important');box.style.setProperty('display','block','important');const sec=box.closest('section');if(sec)sec.style.setProperty('height','auto','important')}
   const full=()=>{this.style.cssText='display:block;position:relative;height:auto;margin:0;width:'+document.documentElement.clientWidth+'px';this.style.marginLeft=-(this.getBoundingClientRect().left+scrollX)+'px'};

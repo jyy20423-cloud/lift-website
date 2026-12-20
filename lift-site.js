@@ -3,7 +3,7 @@
    영어를 기본으로 보여 주려면 Wix에서 속성(Attribute) data-lang 값을 en 으로 넣으세요.
    이 파일은 img, font 폴더와 같은 위치에 있어야 합니다. */
 (()=>{
-const base=new URL('./',document.currentScript.src).href;
+const base=new URL('./',(document.currentScript&&/lift-site/.test(document.currentScript.src)&&document.currentScript.src)||'https://jyy20423-cloud.github.io/lift-website/').href;
 const FONTS=`
 @font-face{font-family:"LIFT";src:url(font/mona.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
 @font-face{font-family:"LIFT";src:url(font/suit.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7A3}

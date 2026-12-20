@@ -1,5 +1,5 @@
 /* LIFT 홈페이지 — Wix 사용자 지정 요소 (Custom Element)
-   태그 이름(Tag Name): lift-site
+   태그 이름(Tag Name): lift-site (또는 Wix 기본값 wix-default-custom-element)
    영어를 기본으로 보여 주려면 Wix에서 속성(Attribute) data-lang 값을 en 으로 넣으세요.
    이 파일은 img, font 폴더와 같은 위치에 있어야 합니다. */
 (()=>{
@@ -353,6 +353,7 @@ class LiftSite extends HTMLElement{
   for(let e=this.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);
    if(/hidden|auto|scroll/.test(c.overflowX+c.overflowY))e.style.setProperty('overflow','visible','important');
    if(c.transform!=='none')e.style.setProperty('transform','none','important')}
+  const box=this.parentElement;if(box&&box!==document.body){box.style.setProperty('height','auto','important');box.style.setProperty('display','block','important');const sec=box.closest('section');if(sec)sec.style.setProperty('height','auto','important')}
   const full=()=>{this.style.cssText='display:block;position:relative;height:auto;margin:0;width:'+document.documentElement.clientWidth+'px';this.style.marginLeft=-(this.getBoundingClientRect().left+scrollX)+'px'};
   full();addEventListener('resize',full);
   const r=this.attachShadow({mode:'open'});
@@ -363,4 +364,6 @@ class LiftSite extends HTMLElement{
  }
 }
 if(!customElements.get('lift-site'))customElements.define('lift-site',LiftSite);
+/* Wix 편집기가 기본 태그 이름을 그대로 쓰는 경우에도 작동 */
+if(!customElements.get('wix-default-custom-element'))customElements.define('wix-default-custom-element',class extends LiftSite{});
 })();

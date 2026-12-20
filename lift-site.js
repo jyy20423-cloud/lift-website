@@ -151,7 +151,7 @@ const HTML=`<header id="top"><a href="#hero" aria-label="LIFT"><svg viewBox="84 
 
 
 <section class="scene" id="year" aria-label="2027 LIFT 표어"><div class="stage"><canvas id="c3" role="img" aria-label="십자가에서 화면이 멀어지며 LIFE AFTER THE CROSS, LIFT COMMUNITY OF LAFGC 로고가 완성됩니다"></canvas>
-<blockquote id="verse" data-en="It is no longer I who live, &lt;br&gt;but Christ lives in me.&lt;cite&gt;Galatians 2:20, WEB&lt;/cite&gt;">이제는 내가 산 것이 아니요<br>오직 내 안에 그리스도께서 사신 것이라<cite>갈라디아서 2:20, 개역한글</cite></blockquote></div></section>
+<blockquote id="verse" data-en="I no longer live, &lt;br&gt;but Christ lives in me.&lt;cite&gt;Galatians 2:20, NIV&lt;/cite&gt;">이제는 내가 사는 것이 아니요<br>오직 내 안에 그리스도께서 사시는 것이라<cite>갈라디아서 2:20, 개역개정</cite></blockquote></div></section>
 </main>
 
 

@@ -346,13 +346,16 @@ addEventListener('load',()=>{layout();kick(true)});
 layout();kick(true);
 if(host.dataset.lang==='en')setLang('en');fromHash();
 }
+const CSS_ESC=x=>window.CSS&&window.CSS.escape?window.CSS.escape(x):x;
 class LiftSite extends HTMLElement{
  connectedCallback(){
   if(this._on)return;this._on=true;
   const f=document.createElement('style');f.textContent=FONTS.replace(/url\(/g,'url('+base);document.head.append(f);
   /* Wix의 모바일 보기가 꺼져 있어도 휴대폰 폭에 맞춤 */
   let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.append(m)}m.content='width=device-width, initial-scale=1';
-  const w=document.createElement('style');w.textContent='[id^=pageBackground_]{min-width:0!important;width:100%!important}';document.head.append(w);
+  const w=document.createElement('style');const ids=[this.parentElement,this.closest('section')].filter(x=>x&&x.id).map(x=>'#'+CSS_ESC(x.id)).join(',');
+  /* Wix가 높이를 재서 최소 높이로 되넣는 일을 반복해 페이지가 끝없이 길어지는 것을 막음 */
+  w.textContent='[id^=pageBackground_]{min-width:0!important;width:100%!important}lift-site,wix-default-custom-element{min-height:0!important;max-height:none!important;height:auto!important}'+(ids?ids+'{min-height:0!important;height:auto!important;margin-bottom:0!important;padding-bottom:0!important}':'')+'body{background:#f4f1f4!important}';document.head.append(w);
   /* Wix의 바깥 상자가 스크롤 고정 효과를 막지 않도록 풀어 줌 */
   for(let e=this.parentElement;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e);
    if(/hidden|auto|scroll/.test(c.overflowX+c.overflowY))e.style.setProperty('overflow','visible','important');
